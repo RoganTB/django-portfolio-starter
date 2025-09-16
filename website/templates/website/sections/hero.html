@@ -1,0 +1,20 @@
+{% load static %}
+<section id="hero" class="hero">
+  <div class="container hero-container">
+    <div class="hero-text">
+      <h1>Starter pro <span class="accent">Django portfolio</span></h1>
+      <p>Tahle šablona ukazuje strukturu, styly, dark/light režim, lightbox a kontaktní formulář.</p>
+
+      <a href="#contact" class="btn primary">Kontakt (demo)</a>
+    </div>
+
+   <div class="hero-img">
+  <a class="hero-photo"
+     data-lightbox-src="{% static 'website/images/profile.svg' %}"
+     data-group="hero"
+     aria-label="Ilustrační avatar">
+    <img src="{% static 'website/images/profile.svg' %}" alt="Ilustrační avatar">
+  </a>
+</div>
+  </div>
+</section>

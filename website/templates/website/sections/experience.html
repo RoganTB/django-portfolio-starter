@@ -1,0 +1,16 @@
+<section id="experience" class="section alt">
+  <div class="container">
+    <h2>Pracovní zkušenosti</h2>
+    <div class="timeline">
+      {% for w in experiences %}
+        <div class="tl-item">
+          <h3>{{ w.position }} — {{ w.company }}</h3>
+          <span class="meta">{{ w.start_year }}{% if w.end_year %} – {{ w.end_year }}{% endif %}</span>
+          <p>{{ w.description|linebreaksbr }}</p>
+        </div>
+      {% empty %}
+        <p class="muted">Zatím žádné zkušenosti.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

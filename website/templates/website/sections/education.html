@@ -1,0 +1,14 @@
+<section id="education" class="section">
+  <div class="container">
+    <h2>Vzdělání</h2>
+    {% for e in education %}
+      <div class="edu-item">
+        <strong>{{ e.field }}</strong> – {{ e.school }}<br>
+        <span class="meta">{{ e.start_year }}{% if e.end_year %}–{{ e.end_year }}{% endif %}</span>
+        {% if e.details %}<p>{{ e.details|linebreaksbr }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="muted">Zatím žádné vzdělání.</p>
+    {% endfor %}
+  </div>
+</section>

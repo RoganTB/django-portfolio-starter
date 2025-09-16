@@ -1,0 +1,59 @@
+{% load static %}
+
+<section id="contact" class="section">
+  <div class="container two-col">
+    <div>
+      <h2>Kontakt (demo)</h2>
+
+      <form class="contact-form" method="post" id="contact-form" action="#contact">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="hp">
+          <label for="{{ form.website.id_for_label }}">Vaše webová stránka</label>
+          {{ form.website }}
+        </div>
+        {{ form.started }}
+
+        <div class="form-row">
+          <label for="{{ form.name.id_for_label }}">Jméno</label>
+          {{ form.name }} {{ form.name.errors }}
+        </div>
+
+        <div class="form-row">
+          <label for="{{ form.email.id_for_label }}">E-mail</label>
+          {{ form.email }} {{ form.email.errors }}
+        </div>
+
+        <div class="form-row">
+          <label for="{{ form.message.id_for_label }}">Zpráva</label>
+          {{ form.message }} {{ form.message.errors }}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Odeslat (demo)</button>
+        </div>
+
+        {% if messages %}
+          <p class="muted small">
+            {% for m in messages %}{{ m }}{% endfor %}
+          </p>
+        {% endif %}
+      </form>
+    </div>
+
+    <aside class="info-card">
+      <h3>Další možnosti</h3>
+      <p><a href="mailto:portfolio@example.com">portfolio@example.com</a></p>
+      <p class="muted">Tento starter neobsahuje osobní údaje. Nahraďte texty a soubory vlastními.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+/* honeypot – schovaný prvek proti botům */
+.hp{
+  position:absolute!important; left:-9999px!important; width:1px!important; height:1px!important;
+  overflow:hidden!important; opacity:.001!important;
+}
+</style>

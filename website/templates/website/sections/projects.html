@@ -1,0 +1,34 @@
+{% load static %}
+<section id="projects" class="section alt">
+  <div class="container">
+    <h2>Projekty</h2>
+
+    <div class="work-grid">
+      {% for p in projects %}
+        <article class="work-card">
+          {% if p.title == "Evidence pojistných událostí" or p.title == "Evidence pojištěnců" %}
+            <img src="{% static 'website/images/project-evidence.jpg' %}" alt="{{ p.title }}">
+          {% elif p.title == "Osobní webové portfolio" %}
+            <img src="{% static 'website/images/work-2.jpg' %}" alt="{{ p.title }}">
+          {% else %}
+            <img src="{% static 'website/images/work-1.jpg' %}" alt="{{ p.title }}">
+          {% endif %}
+
+          <div class="work-body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+
+            {% if p.link %}
+              <a class="btn small" href="{{ p.link }}" target="_blank" rel="noopener">Otevřít</a>
+            {% endif %}
+            {% if p.title == "Evidence pojistných událostí" or p.title == "Evidence pojištěnců" %}
+              <a class="btn small" href="https://github.com/RoganTB/ZaverecnyProjektBrenek" target="_blank" rel="noopener">GitHub</a>
+            {% endif %}
+          </div>
+        </article>
+      {% empty %}
+        <p class="muted">Zatím žádné projekty.</p>
+      {% endfor %}
+    </div>  {# ← uzavření .work-grid #}
+  </div>    {# ← uzavření .container #}
+</section>

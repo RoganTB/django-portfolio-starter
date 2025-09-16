@@ -1,0 +1,27 @@
+<section id="skills" class="section">
+  <div class="container">
+    <h2>Dovednosti</h2>
+
+    {% if skills %}
+      {% regroup skills by category as groups %}
+      <div class="skills-grid">
+        {% for g in groups %}
+          <div class="info-card">
+            <h3>{{ g.grouper }}</h3>
+            <ul>
+              {% for s in g.list %}
+                <li>
+                  {{ s.name }}
+                  {# volitelně: pokud model má např. "level" / "note", přidej sem #}
+                  {# {% if s.level %} ({{ s.level }}){% endif %} #}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Zatím žádné dovednosti.</p>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Portfolio – Tomáš Břenek{% endblock %}</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{% static 'website/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/sections.css' %}">
+  <link rel="icon" href="{% static 'website/images/favicon.png' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo">Django <strong>Portfolio Starter</strong></div>
+
+
+      <nav class="nav site-nav">
+        <ul>
+          <li><a href="#about">O mně</a></li>
+          <li><a href="#skills">Dovednosti</a></li>
+          <li><a href="#experience">Praxe</a></li>
+          <li><a href="#education">Vzdělání</a></li>
+          <li><a href="#projects">Projekty</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+        <button id="theme-toggle" class="btn small theme-toggle" aria-label="Přepnout režim">🌗 Režim</button>
+      </nav>
+
+    <!-- Hamburger (jen pro mobily; na desktopu skrytý přes CSS) -->
+<button class="nav-toggle" aria-label="Otevřít menu" aria-expanded="false">
+  <span aria-hidden="true">☰</span>
+</button>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; {% now "Y" %} Tomáš Břenek – Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox overlay (globálně pro všechny obrázky) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Zavřít">×</button>
+    <button class="lb-prev" aria-label="Předchozí">‹</button>
+    <img src="" alt="">
+    <button class="lb-next" aria-label="Další">›</button>
+    <div class="lb-caption"></div>
+  </div>
+
+  <script defer src="{% static 'website/script.js' %}"></script>
+</body>
+</html>

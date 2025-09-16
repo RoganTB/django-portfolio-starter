@@ -1,0 +1,69 @@
+/* ====== Hero ====== */
+.hero{ padding:clamp(3rem,8vw,6rem) 0; }
+.hero-container{
+  display:grid; grid-template-columns:1.2fr .8fr;
+  gap:clamp(1rem,4vw,3rem); align-items:center;
+}
+.hero-text p{ font-size:clamp(1rem,.9vw + .8rem,1.2rem); }
+.accent{ color:var(--accent); }
+.hero-text .btn + .btn{ margin-left:.6rem; }
+
+/* hero obrázek (pokud používáš .hero-img v šabloně) */
+.hero-img img{
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  object-position:center 5%;
+  border-radius:1rem;
+  filter:none;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform .3s ease;
+}
+.hero-img img:hover{ transform:scale(1.02); }
+
+@media (max-width:900px){
+  .hero-container{ grid-template-columns:1fr; }
+  .hero-img{ order:-1; }
+}
+
+/* ====== Skills grid ====== */
+.skills-grid{ display:grid; gap:1rem; grid-template-columns:repeat(3,1fr); }
+@media (max-width:900px){ .skills-grid{ grid-template-columns:1fr; } }
+.skills-grid ul{ margin:.5rem 0 0; }
+
+/* ====== Timeline (work experience) ====== */
+.timeline{ display:grid; gap:1rem; }
+.tl-item .meta{ color:var(--muted); font-size:.95rem; }
+
+/* ====== Education ====== */
+.edu-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:1rem;
+  padding:1rem; box-shadow:var(--shadow); margin-bottom:1rem;
+}
+.edu-item .meta{ color:var(--muted); font-size:.95rem; }
+
+/* ====== Projects (karty) ====== */
+.work-grid{ display:grid; gap:1.2rem; grid-template-columns:repeat(3,1fr); }
+.work-card{ overflow:hidden; display:grid; grid-template-rows:auto 1fr; }
+.work-card img{ width:100%; height:180px; object-fit:cover; display:block; }
+.work-body{ padding:1rem; }
+@media (max-width:900px){ .work-grid{ grid-template-columns:1fr; } }
+
+/* ====== Skills grid ====== */
+.skills-grid{
+  display:grid;
+  gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+/* ==== Hero CTA – mobilní zarovnání ==== */
+@media (max-width:600px){
+  .hero-text .btn{
+    width:100%;
+    text-align:center;
+  }
+  .hero-text .btn + .btn{
+    margin-left:0;          /* zruší boční odsazení z desktopu */
+    margin-top:.6rem;       /* svislý rozestup mezi tlačítky */
+  }
+}

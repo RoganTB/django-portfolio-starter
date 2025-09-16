@@ -1,0 +1,22 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+media/
+
+# Virtuální prostředí
+.venv/
+venv/
+
+# Prostředí / tajnosti
+.env
+.env.*.local
+
+# IDE / OS balast
+.vscode/
+.idea/
+.DS_Store
+
+# Statika (build výstup)
+staticfiles/
